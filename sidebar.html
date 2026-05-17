@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chasi Prospect Intel</title>
+  <link rel="stylesheet" href="sidebar.css" />
+</head>
+<body>
+  <header id="toolbar" class="toolbar hidden">
+    <div class="toolbar-context">
+      <p id="toolbar-company-name" class="company-name"></p>
+      <p id="toolbar-domain" class="company-domain hidden"></p>
+    </div>
+    <button type="button" id="refresh-btn" class="toolbar-btn" title="Refresh research" aria-label="Refresh research">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M13.65 2.35A7 7 0 1 0 14 8h-2a5 5 0 1 1-1.17-3.23L9 7h5V2l-.35.35z" fill="currentColor"/>
+      </svg>
+    </button>
+  </header>
+
+  <main id="main" class="main">
+    <div id="landing" class="landing">
+      <h1 class="landing-title">Chasi Prospect Intel</h1>
+      <p class="landing-subtitle">Research a prospect before reaching out</p>
+
+      <form id="landing-form" class="landing-form" novalidate>
+        <label class="field-label" for="company-input">Company name</label>
+        <input
+          type="text"
+          id="company-input"
+          class="field-input"
+          placeholder="Company name"
+          autocomplete="organization"
+        />
+
+        <label class="field-label" for="industry-select">Industry</label>
+        <select id="industry-select" class="field-select" required>
+          <option value="" disabled selected>Select industry…</option>
+          <option value="Construction">Construction</option>
+          <option value="Agriculture">Agriculture</option>
+          <option value="Logistics & Warehousing">Logistics &amp; Warehousing</option>
+          <option value="Mining">Mining</option>
+          <option value="Oil & Gas">Oil &amp; Gas</option>
+          <option value="Manufacturing">Manufacturing</option>
+          <option value="Infrastructure & Utilities">Infrastructure &amp; Utilities</option>
+          <option value="Other">Other</option>
+        </select>
+
+        <button type="submit" id="research-btn" class="btn btn-research" disabled>
+          Research this company
+        </button>
+      </form>
+
+      <p class="landing-note">Only use on prospect websites, not internal tools</p>
+    </div>
+
+    <div id="loading" class="state loading hidden">
+      <div class="spinner" aria-hidden="true"></div>
+      <p id="loading-text" class="state-text">Researching…</p>
+    </div>
+
+    <div id="error" class="state error hidden">
+      <p id="error-message" class="state-text error-text"></p>
+      <button type="button" id="retry-btn" class="btn btn-secondary">Try again</button>
+    </div>
+
+    <div id="results" class="results hidden">
+      <button type="button" id="back-btn" class="back-link">← Research another</button>
+
+      <section class="section">
+        <h2 class="section-label">Company snapshot</h2>
+        <p id="summary" class="section-body"></p>
+      </section>
+
+      <section class="section">
+        <h2 class="section-label">Why reach out now</h2>
+        <ul id="signals" class="signals-list"></ul>
+      </section>
+
+      <section class="section section-email">
+        <h2 class="section-label">Ready to send email</h2>
+        <textarea id="email" class="email-textarea" rows="7" placeholder="Your outreach email will appear here…"></textarea>
+        <div class="email-actions">
+          <button type="button" id="copy-btn" class="btn btn-primary">Copy email</button>
+          <span id="copy-feedback" class="copy-feedback hidden" role="status">Copied</span>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="sidebar.js"></script>
+</body>
+</html>
